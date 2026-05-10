@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+    <title>Drill 2</title>
+    <py-config>
+        packages = ['numpy', 'matplotlib']
+    </py-config>
+</head>
+<style>
+        body {          /* design code */
+            font-family: Arial, sans-serif;
+            background-color: rgb(249, 176, 223);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {   /* table designing */
+            background-color: #ff6da0;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(255, 40, 122, 0.1);
+            text-align: center;
+            align-items: center;
+        }
+        select, input, label::placeholder { /*texts and input fields designing */
+            margin: 15px auto;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #d9a3b0;  
+            text-align: center; 
+            color: #f75f94;
+            box-sizing: border-box;     
+            display: block;  
+            width: 276px;
+
+        }
+        button { /* button for graph*/
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #f93378;
+            color: #fbc8d4;
+        }
+        h1 {  /*heading styling*/
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #ffb7d4;
+            padding: 10px;
+            border-radius: 10px;
+            color: #f63176;
+        }
+        label { /*text labeling styling*/
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #ffb7d4;
+            padding: 10px;
+            border-radius: 10px;
+            color: #f53377;
+            font-size: medium;
+        }
+
+</style>
+
+
+<body>  
+    <div class="container"> <!-- creates a container-->
+       <h1>Attendance Checker</h1> <!-- heading title-->
+ <br>
+        <div class="container"> <!-- creates another table-->
+        <div class="row"> <!-- to make the background color of the labels longer, equalizing to the size of the placeholders-->
+        <div class="row"> 
+
+            <label for="day">Select day</label> <!-- label for day-->
+            <select id="day">
+                <option disabled selected>Select day</option> 
+                <option id="monday">Monday</option>
+                <option id="tuesday">Tuesday</option>
+                <option id="wednesday">Wednesday</option>
+                <option id="thursday">Thursday</option>
+                <option id="friday">Friday</option>
+            </select> <!--select day-->
+
+                <br> <!--skip line-->
+
+            <label for="absences">Absences</label> <!--label for absences-->
+                <input type="number" id="absences" class="form-control" placeholder="Enter your number of absences"> <!-- a placeholder for number of absences-->
+        
+            
+        </div>
+        </div>
+
+    <button py-click="show_graph" class="btn btn-danger" id="show_graph" color="hotpink">Submit</button> <!-- pyclick button that shows the graph-->
+    
+        </div>
+    <div style="margin-top:10px; font-weight:bold;">   <!--table designing-->
+    <p id="output"></p> <!-- shows up if you dont input answers in the field-->
+    </div>
+
+</div>
+</div> <!-- to close the table container-->
+
+    
+    <py-script src='main.py'></py-script> <!-- connecting to main.py-->
+</body>
+</html> <!-- end of python html code-->
